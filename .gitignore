@@ -3,3 +3,4 @@ results/cache/
 *.lock
 .DS_Store
 packages/**/.writer-*.mjs
+.node-local/

@@ -15,17 +15,24 @@ step() { # step <label> <cmd...>
 }
 
 command -v node >/dev/null || { echo "node (>=20) is required"; exit 1; }
-echo "node $(node -v)  npm $(npm -v)  $(uname -sm)"
+NODE="$(command -v node)"; NODEDIR="$(dirname "$NODE")"
+echo "node $($NODE -v) at $NODE  all nodes: $(which -a node | tr '\n' ' ')  $(uname -sm)"
+NPMCLI="$NODEDIR/../lib/node_modules/npm/bin/npm-cli.js"; [ -f "$NPMCLI" ] || NPMCLI="$(dirname "$(readlink -f "$(command -v npm)" 2>/dev/null || command -v npm)")/../bin/npm-cli.js"
+npm() { "$NODE" "$NPMCLI" "$@"; }
+npx() { "$NODE" "$NPMCLI" exec -- "$@"; }
+wag() { "$NODE" node_modules/@wag/harness/bin/wag.mjs "$@"; }
+export PATH="$NODEDIR:$PATH"
 
 step "npm ci"                 npm ci || true
 [ "${NAMES[0]}" = "npm ci" ] && [ "${CODES[0]}" -ne 0 ] && step "npm install (fallback)" npm install
-step "install chromium"       npx playwright-core install chromium
-step "unit tests (npm test)"  npm test    # includes the real-browser driver tests, which un-skip once chromium is installed
-step "calibrate ax plans"     npx wag calibrate
-step "validate-verifiers"     npx wag validate-verifiers
-step "run --suite full"       npx wag run --suite full
-step "meta resume-test"       npx wag meta resume-test
-step "meta throughput"        npx wag meta throughput
+step "install chromium"       "$NODE" node_modules/playwright-core/cli.js install chromium
+step "tests: driver+agents+harness" "$NODE" node_modules/vitest/vitest.mjs run packages/driver packages/agents packages/harness
+step "calibrate ax plans"     wag calibrate
+step "validate-verifiers"     wag validate-verifiers
+step "run --suite full"       wag run --suite full
+step "meta resume-test"       wag meta resume-test
+step "meta throughput"        wag meta throughput
+step "tests: envs (slow, real chromium)" "$NODE" node_modules/vitest/vitest.mjs run packages/envs
 
 echo; echo "=================== SUMMARY"
 for i in "${!NAMES[@]}"; do printf '  %-28s exit %s\n' "${NAMES[$i]}" "${CODES[$i]}"; done

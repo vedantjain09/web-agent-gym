@@ -1,0 +1,42 @@
+name: real-browser-eval
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: tests (driver, agents, harness)
+        run: npx vitest run packages/driver packages/agents packages/harness 2>&1 | tee results-tests.log
+        continue-on-error: true
+      - run: npx wag calibrate
+        continue-on-error: true
+      - run: npx wag validate-verifiers
+        continue-on-error: true
+      - run: npx wag run --suite full
+        continue-on-error: true
+      - run: npx wag meta resume-test
+        continue-on-error: true
+      - run: npx wag meta throughput
+        continue-on-error: true
+      - name: tests (envs, real chromium)
+        run: npx vitest run packages/envs 2>&1 | tee results-envs-tests.log
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results, path: "results/\nresults-*.log" }
+      - name: publish results to ci-results branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cp -r results results-*.log /tmp/out/ 2>/dev/null || true
+          git config user.name ci && git config user.email ci@example.com
+          git checkout --orphan ci-results && git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/out/* . && git add -A && git commit -qm "results for ${GITHUB_SHA}" && git push -f origin ci-results

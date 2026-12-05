@@ -1,5 +1,5 @@
 import type { Agent, AgentContext, Action, AxNode, BrowserSession, Observation } from "@wag/shared";
-import { absUrl, ancestorRefs, norm, sleep, resolveSelector, tokens, type SolutionOp, type SolutionTable } from "./util.js";
+import { absUrl, ancestorRefs, norm, sleep, pollFor, resolveSelector, tokens, type SolutionOp, type SolutionTable } from "./util.js";
 
 /** One semantic step: target identified by role + accessible name (+ context), never by CSS. */
 export interface AxStep {
@@ -161,7 +161,7 @@ export async function calibratePlan(
 ): Promise<AxStep[]> {
   const out: AxStep[] = [];
   for (const s of steps) {
-    const obs: Observation = await session.observe();
+    let obs: Observation = await session.observe();
     if (s.op === "goto") {
       const url = s.url!.startsWith("http") ? s.url! : baseUrl + s.url!;
       out.push({ op: "goto", url: s.url });
@@ -173,8 +173,10 @@ export async function calibratePlan(
       await session.act({ type: "press", key: s.key! });
       continue;
     }
-    const ref = await resolveSelector(session, s.selector!);
+    // flaky pages render late: auto-wait for the selector like the css oracle does
+    const ref = await pollFor(() => resolveSelector(session, s.selector!), 8000, 150);
     if (!ref) throw new Error(`calibration: selector not found: ${s.selector}`);
+    obs = await session.observe();
     let i = obs.nodes.findIndex((n) => n.ref === ref);
     if (i < 0) {
       // selector hit a node with no AX node of its own (e.g. a span inside a button): use the nearest AX ancestor

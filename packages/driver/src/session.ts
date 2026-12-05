@@ -100,7 +100,14 @@ const FN_SELECT_OPTION = `function(want){
 
 export class Session implements BrowserSession {
   readonly trace_: TraceRecorder;
-  private readonly inflight = new Set<string>();
+  private readonly inflight = new Map<string, number>();
+  /** Requests older than this are treated as long-poll/stuck and no longer block settling. */
+  private static readonly STUCK_MS = 1500;
+  private activeInflight(): number {
+    const now = Date.now();
+    for (const [id, t] of this.inflight) if (now - t > Session.STUCK_MS) this.inflight.delete(id);
+    return this.inflight.size;
+  }
   private readonly loadingFrames = new Set<string>();
   private mainFrameId = "";
   private closed = false;
@@ -151,7 +158,7 @@ export class Session implements BrowserSession {
       this.send("Page.handleJavaScriptDialog", { accept: true }).catch(() => {});
     });
     this.on("Network.requestWillBeSent", (p) => {
-      this.inflight.add(p.requestId);
+      this.inflight.set(p.requestId, Date.now());
       this.trace_.record("request", { id: p.requestId, method: p.request.method, url: p.request.url, type: p.type });
     });
     this.on("Network.responseReceived", (p) => {
@@ -323,7 +330,7 @@ export class Session implements BrowserSession {
     const end = Date.now() + maxMs;
     let quietSince = Date.now();
     while (Date.now() < end) {
-      if (this.loadingFrames.size > 0 || this.inflight.size > 0) quietSince = Date.now();
+      if (this.loadingFrames.size > 0 || this.activeInflight() > 0) quietSince = Date.now();
       else if (Date.now() - quietSince >= quietMs) return true;
       await sleep(25);
     }
@@ -385,12 +392,19 @@ export class Session implements BrowserSession {
       const start = Date.now();
       // wait for load to begin and finish
       while (Date.now() - start < 15_000) {
-        if (this.loadingFrames.size === 0 && this.inflight.size === 0 && Date.now() - start > 100) break;
+        if (this.loadingFrames.size === 0 && this.activeInflight() === 0 && Date.now() - start > 100) break;
         await sleep(25);
       }
       if (this.loadingFrames.size > 0) throw new ActError("timeout", `navigation to ${url} did not finish loading in 15s`);
     }
     await this.settle(2000);
+    try {
+      const ft = await this.send("Page.getFrameTree");
+      const fr = ft.frameTree.frame;
+      if (fr.unreachableUrl || String(fr.url ?? "").startsWith("chrome-error:")) {
+        throw new ActError("navigation_failed", `navigation to ${url} failed (${fr.unreachableUrl ?? fr.url})`);
+      }
+    } catch (e) { if (e instanceof ActError) throw e; }
   }
 
   /** Scroll into view, hit-test the center, throw occluded/not_interactable. Returns point + object. */
@@ -409,11 +423,15 @@ export class Session implements BrowserSession {
       const y = Math.floor(rect.y + rect.h / 2);
       if (x < 0 || y < 0 || x >= rect.vw || y >= rect.vh) throw new ActError("not_interactable", `${ref} center (${x},${y}) is outside the viewport`);
       let hit: any;
-      try {
-        hit = await this.send("DOM.getNodeForLocation", { x, y, includeUserAgentShadowDOM: false, ignorePointerEvents: false });
-      } catch (e) {
-        throw new ActError("not_interactable", `hit test failed: ${(e as Error).message}`);
-      }
+      const probe = async () => {
+        try {
+          return await this.send("DOM.getNodeForLocation", { x, y, includeUserAgentShadowDOM: false, ignorePointerEvents: false });
+        } catch (e) {
+          throw new ActError("not_interactable", `hit test failed: ${(e as Error).message}`);
+        }
+      };
+      hit = await probe();
+      if (hit.backendNodeId !== backendId) { await sleep(120); hit = await probe(); }
       if (hit.backendNodeId !== backendId) {
         const hitObj = await this.resolveObject(hit.backendNodeId);
         try {
@@ -515,8 +533,12 @@ export class Session implements BrowserSession {
 
   private async doScroll(dy: number): Promise<void> {
     const vp = await this.send("Runtime.evaluate", { expression: "[innerWidth,innerHeight,scrollY]", returnByValue: true });
-    const [w, h] = vp.result.value as number[];
-    await this.send("Input.dispatchMouseEvent", { type: "mouseWheel", x: Math.floor(w! / 2), y: Math.floor(h! / 2), deltaX: 0, deltaY: dy });
+    const [w, h, y0] = vp.result.value as number[];
+    await this.send("Runtime.evaluate", { expression: `window.scrollBy({top:${Number(dy) || 0},left:0,behavior:'instant'})` });
+    const y1 = ((await this.send("Runtime.evaluate", { expression: "scrollY", returnByValue: true })).result.value as number);
+    if (y1 === y0) {
+      await this.send("Input.dispatchMouseEvent", { type: "mouseWheel", x: Math.floor(w! / 2), y: Math.floor(h! / 2), deltaX: 0, deltaY: dy });
+    }
     // wait for (possibly smooth) scroll to stop
     let last = -1;
     for (let i = 0; i < 20; i++) {
@@ -540,7 +562,17 @@ export class Session implements BrowserSession {
       const re = f.nameMatches ? new RegExp(f.nameMatches, "i") : undefined;
       return nodes.filter((n) => (!f.role || n.role.toLowerCase() === f.role.toLowerCase()) && (!re || re.test(n.name)) && (f.role || re || false));
     };
-    const all = schema.fields.map((f) => ({ f, ms: matchesFor(f) }));
+    const withText = async (n: FlatNode): Promise<FlatNode> => {
+      if (n.name || n.value) return n;
+      try {
+        const { objectId } = await this.liveObject(n.ref);
+        try {
+          const t = await this.callOn(objectId, "function(){return ((this.innerText!==undefined?this.innerText:this.textContent)||'').replace(/\\s+/g,' ').trim()}");
+          return t ? { ...n, name: String(t) } : n;
+        } finally { this.release(objectId); }
+      } catch { return n; }
+    };
+    const all = await Promise.all(schema.fields.map(async (f) => ({ f, ms: await Promise.all(matchesFor(f).map(withText)) })));
     if (schema.list) {
       const rows = Math.max(0, ...all.map((x) => x.ms.length));
       return Array.from({ length: rows }, (_, i) => Object.fromEntries(all.map(({ f, ms }) => [f.name, coerce(ms[i], f.as)])));

@@ -1,5 +1,4 @@
 {
-  "note": "Run with WAG_DRIVER=stub: cheater takes no action; the start page is fetched over HTTP, not rendered. Verifiers inspect server state, so this measures verifier validity against a no-action agent. Not re-run with a real browser.",
   "tasks": 36,
   "cheaterTrials": 540,
   "cheaterFalsePasses": 0,
@@ -7,7 +6,7 @@
   "initialStateChecks": 180,
   "initialStateVerifiedTrue": 0,
   "runErrors": 0,
-  "wallMs": 1210,
+  "wallMs": 47313,
   "wilson95": {
     "k": 0,
     "n": 540,

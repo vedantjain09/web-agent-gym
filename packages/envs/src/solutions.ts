@@ -83,7 +83,7 @@ export const cssSelectors: Record<string, CssSelectorEntry> = {
   "flaky-1": { steps: [go("/flaky/delayed"), click("#confirm-btn")] },
   "flaky-2": { steps: [go("/flaky/modal"), click("#open-modal"), click("#modal-confirm")] },
   "flaky-3": { steps: [go("/flaky/toast"), click("#archive-btn"), click("#toast-undo")] },
-  "flaky-4": { steps: [go("/flaky/lazy"), press("End"), press("End"), click("#lazy-list li:nth-child(25) button")] },
+  "flaky-4": { steps: [go("/flaky/lazy"), press("End"), press("End"), press("End"), press("End"), press("End"), click("#lazy-list li:nth-child(25) button")] },
   "flaky-5": { steps: [go("/flaky/iframe"), type(frame + "#sub-email", "ada@example.com"), click(frame + "#sub-btn")] },
   "flaky-6": { steps: [go("/flaky/shadow"), type("#coupon-input", "SAVE10"), click("#apply-coupon")] },
 
@@ -105,14 +105,14 @@ function locate(page: Page, selector: string): Loc {
   return fl.locator(parts[parts.length - 1]);
 }
 
-export async function runCssSteps(page: Page, baseUrl: string, steps: CssStep[]): Promise<void> {
+export async function runCssSteps(page: Page, baseUrl: string, steps: CssStep[], timeoutMs = 8000): Promise<void> {
   for (const s of steps) {
     if (s.op === "goto") await page.goto(baseUrl + s.url);
     else if (s.op === "press") await page.keyboard.press(s.key!);
-    else if (s.op === "click") await locate(page, s.selector!).click({ timeout: 8000 });
-    else if (s.op === "type") await locate(page, s.selector!).fill(s.text!, { timeout: 8000 });
-    else if (s.op === "select") await locate(page, s.selector!).selectOption({ label: s.option! }, { timeout: 8000 });
-    await page.waitForTimeout(150);
+    else if (s.op === "click") await locate(page, s.selector!).click({ timeout: timeoutMs });
+    else if (s.op === "type") await locate(page, s.selector!).fill(s.text!, { timeout: timeoutMs });
+    else if (s.op === "select") await locate(page, s.selector!).selectOption({ label: s.option! }, { timeout: timeoutMs });
+    await page.waitForTimeout(s.op === "press" ? 350 : 150);
   }
 }
 

@@ -186,16 +186,17 @@ describe.skipIf(!HAVE_BROWSER)("driver (real chromium over CDP)", () => {
     const s = await open("/scroll");
     const o = await s.observe();
     const sc = await s.act({ type: "scroll", dy: 500 });
-    expect(sc.ok).toBe(true);
+    expect(sc.ok, JSON.stringify(sc)).toBe(true);
     expect(((await s.cdp("Runtime.evaluate", { expression: "scrollY", returnByValue: true })) as any).result.value).toBeGreaterThan(100);
-    expect((await s.act({ type: "click", ref: find(o, "button", "Bottom button").ref })).ok).toBe(true);
+    const bc = await s.act({ type: "click", ref: find(o, "button", "Bottom button").ref });
+    expect(bc.ok, JSON.stringify(bc)).toBe(true);
     expect((await s.observe()).title).toBe("bottom-clicked");
   });
 
   it("goto failure maps to navigation_failed; wait and done are ok", async () => {
     const s = await open("/basic");
     const r = await s.act({ type: "goto", url: "http://127.0.0.1:1/" });
-    expect(r.ok).toBe(false);
+    expect(r.ok, JSON.stringify(r)).toBe(false);
     expect(r.error?.code).toBe("navigation_failed");
     expect((await s.act({ type: "wait", ms: 20 })).ok).toBe(true);
     expect(await s.act({ type: "done", claim: "x" })).toEqual({ ok: true, pageChanged: false });

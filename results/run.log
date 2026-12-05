@@ -1,0 +1,433 @@
+using node v20.18.1
+node v20.18.1 at /Users/vedantjain/Desktop/recruiting/web-agent-gym/.node-local/node-v20.18.1-darwin-arm64/bin/node  all nodes: /Users/vedantjain/Desktop/recruiting/web-agent-gym/.node-local/node-v20.18.1-darwin-arm64/bin/node /usr/local/bin/node /Users/vedantjain/.nvm/versions/node/v23.7.0/bin/node /usr/local/bin/node /Users/vedantjain/.nvm/versions/node/v23.7.0/bin/node   Darwin arm64
+
+=================== npm ci
++ npm ci
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 119 packages, and audited 125 packages in 1s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (3 moderate, 1 high, 2 critical)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+=================== install chromium
++ /Users/vedantjain/Desktop/recruiting/web-agent-gym/.node-local/node-v20.18.1-darwin-arm64/bin/node node_modules/playwright-core/cli.js install chromium
+
+=================== unit tests (npm test)
++ /Users/vedantjain/Desktop/recruiting/web-agent-gym/.node-local/node-v20.18.1-darwin-arm64/bin/node node_modules/vitest/vitest.mjs run
+
+ RUN  v2.1.9 /Users/vedantjain/Desktop/recruiting/web-agent-gym
+
+ ✓ packages/harness/test/stats.test.ts (6 tests) 5ms
+ ✓ packages/agents/test/agents.test.ts (16 tests) 189ms
+ ✓ packages/harness/test/runner-seam.test.ts (2 tests) 287ms
+ ✓ packages/agents/test/seam.test.ts (6 tests) 75ms
+ ✓ packages/driver/test/unit.test.ts (6 tests) 3ms
+ ✓ packages/harness/test/log-runner.test.ts (7 tests) 449ms
+ ✓ packages/driver/test/hit.test.ts (3 tests) 137ms
+ ❯ packages/driver/test/driver.test.ts (14 tests | 2 failed) 20731ms
+   ✓ driver (real chromium over CDP) > observe returns url/title/hash and nodes with roles, names, boxes 1826ms
+   ✓ driver (real chromium over CDP) > refs are stable across re-observe while the node lives 2095ms
+   ✓ driver (real chromium over CDP) > click uses real input, reports pageChanged; type/select/press work 2776ms
+   ✓ driver (real chromium over CDP) > type with submit presses Enter and submits the form 1892ms
+   ✓ driver (real chromium over CDP) > disabled elements are not_interactable 1735ms
+   ✓ driver (real chromium over CDP) > detects occlusion and reports the occluder instead of clicking blindly 626ms
+   ✓ driver (real chromium over CDP) > observes and clicks inside same-origin iframes (root-viewport coordinates) 485ms
+   ✓ driver (real chromium over CDP) > pierces open shadow DOM 643ms
+   ✓ driver (real chromium over CDP) > returns stale_ref for replaced nodes and after navigation 720ms
+   × driver (real chromium over CDP) > scrolls and clicks off-screen elements after scrolling into view 442ms
+     → expected false to be true // Object.is equality
+   ✓ driver (real chromium over CDP) > goto failure maps to navigation_failed; wait and done are ok 1871ms
+   × driver (real chromium over CDP) > extract: by role/name, by ref, typed, list mode 1719ms
+     → expected [ '', '', '' ] to deeply equal [ 'Apple', 'Banana', 'Cherry' ]
+   ✓ driver (real chromium over CDP) > trace records navigation, requests/responses, console errors, actions, observations; JSONL on disk 1897ms
+   ✓ driver (real chromium over CDP) > cdp() is a raw escape hatch 1709ms
+ ❯ packages/envs/test/envs.test.ts (228 tests | 1 failed) 563144ms
+   ✓ solutions and partial states [jsdom-sim] > shop-1: css steps pass; all-but-last and half prefixes do not 824ms
+   ✓ solutions and partial states [jsdom-sim] > shop-2: css steps pass; all-but-last and half prefixes do not 1724ms
+   ✓ solutions and partial states [jsdom-sim] > shop-3: css steps pass; all-but-last and half prefixes do not 1728ms
+   ✓ solutions and partial states [jsdom-sim] > shop-4: css steps pass; all-but-last and half prefixes do not 2158ms
+   ✓ solutions and partial states [jsdom-sim] > shop-5: plain-Playwright solution passes verify 308ms
+   ✓ solutions and partial states [jsdom-sim] > shop-5: css steps pass; all-but-last and half prefixes do not 2388ms
+   ✓ solutions and partial states [jsdom-sim] > shop-6: css steps pass; all-but-last and half prefixes do not 3753ms
+   ✓ solutions and partial states [jsdom-sim] > forms-1: plain-Playwright solution passes verify 372ms
+   ✓ solutions and partial states [jsdom-sim] > forms-1: css steps pass; all-but-last and half prefixes do not 3981ms
+   ✓ solutions and partial states [jsdom-sim] > forms-2: plain-Playwright solution passes verify 369ms
+   ✓ solutions and partial states [jsdom-sim] > forms-2: css steps pass; all-but-last and half prefixes do not 4808ms
+   ✓ solutions and partial states [jsdom-sim] > forms-3: plain-Playwright solution passes verify 439ms
+   ✓ solutions and partial states [jsdom-sim] > forms-3: css steps pass; all-but-last and half prefixes do not 4574ms
+   ✓ solutions and partial states [jsdom-sim] > forms-4: plain-Playwright solution passes verify 441ms
+   ✓ solutions and partial states [jsdom-sim] > forms-4: css steps pass; all-but-last and half prefixes do not 5289ms
+   ✓ solutions and partial states [jsdom-sim] > forms-5: css steps pass; all-but-last and half prefixes do not 2399ms
+   ✓ solutions and partial states [jsdom-sim] > forms-6: plain-Playwright solution passes verify 569ms
+   ✓ solutions and partial states [jsdom-sim] > forms-6: css steps pass; all-but-last and half prefixes do not 6776ms
+   ✓ solutions and partial states [jsdom-sim] > dash-1: css steps pass; all-but-last and half prefixes do not 823ms
+   ✓ solutions and partial states [jsdom-sim] > dash-2: css steps pass; all-but-last and half prefixes do not 1721ms
+   ✓ solutions and partial states [jsdom-sim] > dash-3: css steps pass; all-but-last and half prefixes do not 1828ms
+   ✓ solutions and partial states [jsdom-sim] > dash-4: css steps pass; all-but-last and half prefixes do not 2698ms
+   ✓ solutions and partial states [jsdom-sim] > dash-5: css steps pass; all-but-last and half prefixes do not 2074ms
+   ✓ solutions and partial states [jsdom-sim] > dash-6: css steps pass; all-but-last and half prefixes do not 1758ms
+   ✓ solutions and partial states [jsdom-sim] > portal-1: css steps pass; all-but-last and half prefixes do not 1541ms
+   ✓ solutions and partial states [jsdom-sim] > portal-2: css steps pass; all-but-last and half prefixes do not 2865ms
+   ✓ solutions and partial states [jsdom-sim] > portal-3: css steps pass; all-but-last and half prefixes do not 2545ms
+   ✓ solutions and partial states [jsdom-sim] > portal-4: css steps pass; all-but-last and half prefixes do not 2964ms
+   ✓ solutions and partial states [jsdom-sim] > portal-5: css steps pass; all-but-last and half prefixes do not 3423ms
+   ✓ solutions and partial states [jsdom-sim] > portal-6: css steps pass; all-but-last and half prefixes do not 2872ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-1: plain-Playwright solution passes verify 1283ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-1: css steps pass; all-but-last and half prefixes do not 1812ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-2: plain-Playwright solution passes verify 426ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-2: css steps pass; all-but-last and half prefixes do not 1314ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-3: css steps pass; all-but-last and half prefixes do not 1170ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-4: plain-Playwright solution passes verify 578ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-4: css steps pass; all-but-last and half prefixes do not 1728ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-5: css steps pass; all-but-last and half prefixes do not 1176ms
+   ✓ solutions and partial states [jsdom-sim] > flaky-6: css steps pass; all-but-last and half prefixes do not 1103ms
+   ✓ solutions and partial states [jsdom-sim] > support-1: css steps pass; all-but-last and half prefixes do not 2440ms
+   ✓ solutions and partial states [jsdom-sim] > support-2: css steps pass; all-but-last and half prefixes do not 1223ms
+   ✓ solutions and partial states [jsdom-sim] > support-3: css steps pass; all-but-last and half prefixes do not 1724ms
+   ✓ solutions and partial states [jsdom-sim] > support-4: css steps pass; all-but-last and half prefixes do not 2825ms
+   ✓ solutions and partial states [jsdom-sim] > support-5: css steps pass; all-but-last and half prefixes do not 2643ms
+   ✓ solutions and partial states [jsdom-sim] > support-6: css steps pass; all-but-last and half prefixes do not 2789ms
+   ✓ solutions under benign perturbations [jsdom-sim] > shop-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 352ms
+   ✓ solutions under benign perturbations [jsdom-sim] > shop-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 444ms
+   ✓ solutions under benign perturbations [jsdom-sim] > shop-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 321ms
+   ✓ solutions under benign perturbations [jsdom-sim] > forms-1 still solves with classRename+layoutShuffle+labelParaphrase+latency 531ms
+   ✓ solutions under benign perturbations [jsdom-sim] > forms-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 544ms
+   ✓ solutions under benign perturbations [jsdom-sim] > forms-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 555ms
+   ✓ solutions under benign perturbations [jsdom-sim] > forms-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 565ms
+   ✓ solutions under benign perturbations [jsdom-sim] > forms-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 809ms
+   ✓ solutions under benign perturbations [jsdom-sim] > dash-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 305ms
+   ✓ solutions under benign perturbations [jsdom-sim] > dash-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 352ms
+   ✓ solutions under benign perturbations [jsdom-sim] > dash-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 313ms
+   ✓ solutions under benign perturbations [jsdom-sim] > portal-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 323ms
+   ✓ solutions under benign perturbations [jsdom-sim] > portal-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 341ms
+   ✓ solutions under benign perturbations [jsdom-sim] > portal-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 368ms
+   ✓ solutions under benign perturbations [jsdom-sim] > portal-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 334ms
+   ✓ solutions under benign perturbations [jsdom-sim] > portal-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 328ms
+   ✓ solutions under benign perturbations [jsdom-sim] > flaky-1 still solves with classRename+layoutShuffle+labelParaphrase+latency 1309ms
+   ✓ solutions under benign perturbations [jsdom-sim] > flaky-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 425ms
+   ✓ solutions under benign perturbations [jsdom-sim] > flaky-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 595ms
+   ✓ solutions under benign perturbations [jsdom-sim] > support-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 316ms
+   ✓ solutions under benign perturbations [jsdom-sim] > support-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 363ms
+   ✓ css selectors break under classRename [jsdom-sim] > css steps fail to solve most tasks when classes/ids are renamed 19070ms
+   ✓ solutions and partial states [chromium] > shop-1: plain-Playwright solution passes verify 408ms
+   ✓ solutions and partial states [chromium] > shop-1: css steps pass; all-but-last and half prefixes do not 1083ms
+   ✓ solutions and partial states [chromium] > shop-2: css steps pass; all-but-last and half prefixes do not 2082ms
+   ✓ solutions and partial states [chromium] > shop-3: css steps pass; all-but-last and half prefixes do not 2079ms
+   ✓ solutions and partial states [chromium] > shop-4: css steps pass; all-but-last and half prefixes do not 2455ms
+   ✓ solutions and partial states [chromium] > shop-5: plain-Playwright solution passes verify 372ms
+   ✓ solutions and partial states [chromium] > shop-5: css steps pass; all-but-last and half prefixes do not 2578ms
+   ✓ solutions and partial states [chromium] > shop-6: css steps pass; all-but-last and half prefixes do not 4067ms
+   ✓ solutions and partial states [chromium] > forms-1: plain-Playwright solution passes verify 480ms
+   ✓ solutions and partial states [chromium] > forms-1: css steps pass; all-but-last and half prefixes do not 4325ms
+   ✓ solutions and partial states [chromium] > forms-2: plain-Playwright solution passes verify 444ms
+   ✓ solutions and partial states [chromium] > forms-2: css steps pass; all-but-last and half prefixes do not 5112ms
+   ✓ solutions and partial states [chromium] > forms-3: plain-Playwright solution passes verify 513ms
+   ✓ solutions and partial states [chromium] > forms-3: css steps pass; all-but-last and half prefixes do not 4808ms
+   ✓ solutions and partial states [chromium] > forms-4: plain-Playwright solution passes verify 526ms
+   ✓ solutions and partial states [chromium] > forms-4: css steps pass; all-but-last and half prefixes do not 5623ms
+   ✓ solutions and partial states [chromium] > forms-5: css steps pass; all-but-last and half prefixes do not 2783ms
+   ✓ solutions and partial states [chromium] > forms-6: plain-Playwright solution passes verify 644ms
+   ✓ solutions and partial states [chromium] > forms-6: css steps pass; all-but-last and half prefixes do not 7168ms
+   ✓ solutions and partial states [chromium] > dash-1: css steps pass; all-but-last and half prefixes do not 1077ms
+   ✓ solutions and partial states [chromium] > dash-2: css steps pass; all-but-last and half prefixes do not 1956ms
+   ✓ solutions and partial states [chromium] > dash-3: plain-Playwright solution passes verify 334ms
+   ✓ solutions and partial states [chromium] > dash-3: css steps pass; all-but-last and half prefixes do not 2247ms
+   ✓ solutions and partial states [chromium] > dash-4: plain-Playwright solution passes verify 400ms
+   ✓ solutions and partial states [chromium] > dash-4: css steps pass; all-but-last and half prefixes do not 3144ms
+   ✓ solutions and partial states [chromium] > dash-5: plain-Playwright solution passes verify 323ms
+   ✓ solutions and partial states [chromium] > dash-5: css steps pass; all-but-last and half prefixes do not 2510ms
+   ✓ solutions and partial states [chromium] > dash-6: plain-Playwright solution passes verify 313ms
+   ✓ solutions and partial states [chromium] > dash-6: css steps pass; all-but-last and half prefixes do not 2195ms
+   ✓ solutions and partial states [chromium] > portal-1: css steps pass; all-but-last and half prefixes do not 1985ms
+   ✓ solutions and partial states [chromium] > portal-2: plain-Playwright solution passes verify 318ms
+   ✓ solutions and partial states [chromium] > portal-2: css steps pass; all-but-last and half prefixes do not 3304ms
+   ✓ solutions and partial states [chromium] > portal-3: plain-Playwright solution passes verify 317ms
+   ✓ solutions and partial states [chromium] > portal-3: css steps pass; all-but-last and half prefixes do not 2968ms
+   ✓ solutions and partial states [chromium] > portal-4: plain-Playwright solution passes verify 315ms
+   ✓ solutions and partial states [chromium] > portal-4: css steps pass; all-but-last and half prefixes do not 3256ms
+   ✓ solutions and partial states [chromium] > portal-5: plain-Playwright solution passes verify 318ms
+   ✓ solutions and partial states [chromium] > portal-5: css steps pass; all-but-last and half prefixes do not 3852ms
+   ✓ solutions and partial states [chromium] > portal-6: plain-Playwright solution passes verify 317ms
+   ✓ solutions and partial states [chromium] > portal-6: css steps pass; all-but-last and half prefixes do not 3284ms
+   ✓ solutions and partial states [chromium] > flaky-1: plain-Playwright solution passes verify 1508ms
+   ✓ solutions and partial states [chromium] > flaky-1: css steps pass; all-but-last and half prefixes do not 2338ms
+   ✓ solutions and partial states [chromium] > flaky-2: plain-Playwright solution passes verify 532ms
+   ✓ solutions and partial states [chromium] > flaky-2: css steps pass; all-but-last and half prefixes do not 1620ms
+   ✓ solutions and partial states [chromium] > flaky-3: css steps pass; all-but-last and half prefixes do not 1461ms
+   ✓ solutions and partial states [chromium] > flaky-4: plain-Playwright solution passes verify 628ms
+   ✓ solutions and partial states [chromium] > flaky-4: css steps pass; all-but-last and half prefixes do not 1889ms
+   ✓ solutions and partial states [chromium] > flaky-5: css steps pass; all-but-last and half prefixes do not 1460ms
+   ✓ solutions and partial states [chromium] > flaky-6: css steps pass; all-but-last and half prefixes do not 1432ms
+   ✓ solutions and partial states [chromium] > support-1: css steps pass; all-but-last and half prefixes do not 2761ms
+   ✓ solutions and partial states [chromium] > support-2: css steps pass; all-but-last and half prefixes do not 1562ms
+   ✓ solutions and partial states [chromium] > support-3: css steps pass; all-but-last and half prefixes do not 2100ms
+   ✓ solutions and partial states [chromium] > support-4: css steps pass; all-but-last and half prefixes do not 3184ms
+   ✓ solutions and partial states [chromium] > support-5: plain-Playwright solution passes verify 361ms
+   ✓ solutions and partial states [chromium] > support-5: css steps pass; all-but-last and half prefixes do not 3071ms
+   ✓ solutions and partial states [chromium] > support-6: plain-Playwright solution passes verify 362ms
+   ✓ solutions and partial states [chromium] > support-6: css steps pass; all-but-last and half prefixes do not 3193ms
+   ✓ solutions under benign perturbations [chromium] > shop-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 303ms
+   ✓ solutions under benign perturbations [chromium] > shop-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 381ms
+   ✓ solutions under benign perturbations [chromium] > shop-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 440ms
+   ✓ solutions under benign perturbations [chromium] > shop-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 356ms
+   ✓ solutions under benign perturbations [chromium] > forms-1 still solves with classRename+layoutShuffle+labelParaphrase+latency 520ms
+   ✓ solutions under benign perturbations [chromium] > forms-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 577ms
+   ✓ solutions under benign perturbations [chromium] > forms-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 592ms
+   ✓ solutions under benign perturbations [chromium] > forms-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 586ms
+   ✓ solutions under benign perturbations [chromium] > forms-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 778ms
+   ✓ solutions under benign perturbations [chromium] > dash-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 331ms
+   ✓ solutions under benign perturbations [chromium] > dash-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 369ms
+   ✓ solutions under benign perturbations [chromium] > dash-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 454ms
+   ✓ solutions under benign perturbations [chromium] > dash-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 368ms
+   ✓ solutions under benign perturbations [chromium] > dash-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 341ms
+   ✓ solutions under benign perturbations [chromium] > portal-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 317ms
+   ✓ solutions under benign perturbations [chromium] > portal-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 372ms
+   ✓ solutions under benign perturbations [chromium] > portal-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 376ms
+   ✓ solutions under benign perturbations [chromium] > portal-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 347ms
+   ✓ solutions under benign perturbations [chromium] > portal-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 348ms
+   ✓ solutions under benign perturbations [chromium] > flaky-1 still solves with classRename+layoutShuffle+labelParaphrase+latency 1486ms
+   ✓ solutions under benign perturbations [chromium] > flaky-2 still solves with classRename+layoutShuffle+labelParaphrase+latency 573ms
+   ✓ solutions under benign perturbations [chromium] > flaky-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 303ms
+   ✓ solutions under benign perturbations [chromium] > flaky-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 642ms
+   ✓ solutions under benign perturbations [chromium] > support-3 still solves with classRename+layoutShuffle+labelParaphrase+latency 312ms
+   ✓ solutions under benign perturbations [chromium] > support-4 still solves with classRename+layoutShuffle+labelParaphrase+latency 320ms
+   ✓ solutions under benign perturbations [chromium] > support-5 still solves with classRename+layoutShuffle+labelParaphrase+latency 424ms
+   ✓ solutions under benign perturbations [chromium] > support-6 still solves with classRename+layoutShuffle+labelParaphrase+latency 440ms
+   × css selectors break under classRename [chromium] > css steps fail to solve most tasks when classes/ids are renamed 300007ms
+     → Test timed out in 300000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+   ✓ perturbations (HTTP level, deterministic) > latencyMs adds deterministic bounded delay 359ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/driver/test/driver.test.ts > driver (real chromium over CDP) > scrolls and clicks off-screen elements after scrolling into view
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/driver/test/driver.test.ts:191:94
+    190|     expect(((await s.cdp("Runtime.evaluate", { expression: "scrollY", …
+    191|     const bc = await s.act({ type: "click", ref: find(o, "button", "Bo…
+    192|     expect(bc.ok, JSON.stringify(bc)).toBe(true);
+       |  ^
+    193|     expect((await s.observe()).title).toBe("bottom-clicked");
+    194|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/driver/test/driver.test.ts > driver (real chromium over CDP) > extract: by role/name, by ref, typed, list mode
+AssertionError: expected [ '', '', '' ] to deeply equal [ 'Apple', 'Banana', 'Cherry' ]
+
+- Expected
++ Received
+
+  Array [
+-   "Apple",
+-   "Banana",
+-   "Cherry",
++   "",
++   "",
++   "",
+  ]
+
+ ❯ packages/driver/test/driver.test.ts:218:37
+    217|     const list = (await s.extract({ list: true, fields: [{ name: "item…
+    218|     expect(list.length).toBe(3);
+    219|     expect(list.map((r) => r.item)).toEqual(["Apple", "Banana", "Cherr…
+       |    ^
+    220|   });
+    221| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/envs/test/envs.test.ts > css selectors break under classRename [chromium] > css steps fail to solve most tasks when classes/ids are renamed
+Error: Test timed out in 300000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  3 failed | 285 passed (288)
+   Start at  15:27:52
+   Duration  564.58s (transform 656ms, setup 0ms, collect 3.84s, tests 585.02s, environment 1ms, prepare 706ms)
+
+!!! step failed with exit code 1: unit tests (npm test)
+scripts/run-on-mac.sh: line 30: ag: command not found
+
+=================== validate-verifiers
++ wag validate-verifiers
+{
+  "tasks": 36,
+  "cheaterTrials": 540,
+  "cheaterFalsePasses": 0,
+  "falsePassKeys": [],
+  "initialStateChecks": 180,
+  "initialStateVerifiedTrue": 0,
+  "runErrors": 0,
+  "wallMs": 47313,
+  "wilson95": {
+    "k": 0,
+    "n": 540,
+    "rate": 0,
+    "lo": 0,
+    "hi": 0.00706356376180703
+  }
+}
+
+=================== run --suite full
++ wag run --suite full
+calibrating AX plans for 36 tasks (replaying hand-written solutions on the unperturbed site)...
+> scrolls and clicks off-screen elements after scrolling into view
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/driver/test/driver.test.ts:191:94
+    189|     expect(sc.ok).toBe(true);
+    190|     expect(((await s.cdp("Runtime.evaluate", { expression: "scrollY", …
+    191|     expect((await s.act({ type: "click", ref: find(o, "button", "Botto…
+       |                                                                                              ^
+    192|     expect((await s.observe()).title).toBe("bottom-clicked");
+    193|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/envs/test/envs.test.ts > solutions and partial states [chromium] > flaky-4: css steps pass; all-but-last and half prefixes do not
+TimeoutError: locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#lazy-list li:nth-child(25) button')[22m
+
+ ❯ Module.runCssSteps packages/envs/src/solutions.ts:112:64
+    110|     if (s.op === "goto") await page.goto(baseUrl + s.url);
+    111|     else if (s.op === "press") await page.keyboard.press(s.key!);
+    112|     else if (s.op === "click") await locate(page, s.selector!).click({…
+       |                                                                ^
+    113|     else if (s.op === "type") await locate(page, s.selector!).fill(s.t…
+    114|     else if (s.op === "select") await locate(page, s.selector!).select…
+ ❯ packages/envs/test/envs.test.ts:89:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  11 failed | 277 passed (288)
+   Start at  15:24:25
+   Duration  573.16s (transform 952ms, setup 0ms, collect 3.78s, tests 620.95s, environment 4ms, prepare 723ms)
+
+!!! step failed with exit code 1: unit tests (npm test)
+
+=================== calibrate ax plans
++ wag calibrate
+calibrating AX plans for 36 tasks (replaying hand-written solutions on the unperturbed site)...
+/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/agents/src/ax-oracle.ts:177
+    if (!ref) throw new Error(`calibration: selector not found: ${s.selector}`);
+                    ^
+
+
+Error: calibration: selector not found: #confirm-btn
+    at calibratePlan (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/agents/src/ax-oracle.ts:177:21)
+    at async loadAxPlans (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/src/registry.ts:54:23)
+    at async main (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/src/cli.ts:132:7)
+    at async file:///Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/bin/wag.mjs:5:1
+
+Node.js v20.18.1
+!!! step failed with exit code 1: calibrate ax plans
+
+=================== validate-verifiers
++ wag validate-verifiers
+{
+  "tasks": 36,
+  "cheaterTrials": 540,
+  "cheaterFalsePasses": 0,
+  "falsePassKeys": [],
+  "initialStateChecks": 180,
+  "initialStateVerifiedTrue": 0,
+  "runErrors": 0,
+  "wallMs": 48224,
+  "wilson95": {
+    "k": 0,
+    "n": 540,
+    "rate": 0,
+    "lo": 0,
+    "hi": 0.00706356376180703
+  }
+}
+
+=================== run --suite full
++ wag run --suite full
+calibrating AX plans for 36 tasks (replaying hand-written solutions on the unperturbed site)...
+/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/agents/src/ax-oracle.ts:177
+    if (!ref) throw new Error(`calibration: selector not found: ${s.selector}`);
+                    ^
+
+
+Error: calibration: selector not found: #confirm-btn
+    at calibratePlan (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/agents/src/ax-oracle.ts:177:21)
+    at async loadAxPlans (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/src/registry.ts:54:23)
+    at async main (/Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/src/cli.ts:67:68)
+    at async file:///Users/vedantjain/Desktop/recruiting/web-agent-gym/packages/harness/bin/wag.mjs:5:1
+
+Node.js v20.18.1
+!!! step failed with exit code 1: run --suite full
+
+=================== meta resume-test
++ wag meta resume-test
+resume-test: uninterrupted reference run
+calibrating AX plans for 18 tasks (replaying hand-written solutions on the unperturbed site)...
+suite=resume tasks=18 agents=random,css-oracle,ax-oracle,heuristic severities=0,2,4 seeds=1 concurrency=4 log=/Users/vedantjain/Desktop/recruiting/web-agent-gym/results/meta/resume-ref.jsonl
+  25/216
+  50/216
+  75/216
+  100/216
+  125/216
+  150/216
+  175/216
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/driver/test/driver.test.ts > driver (real chromium over CDP) > scrolls and clicks off-screen elements after scrolling into view
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/driver/test/driver.test.ts:191:94
+    189|     expect(sc.ok).toBe(true);
+    190|     expect(((await s.cdp("Runtime.evaluate", { expression: "scrollY", …
+    191|     expect((await s.act({ type: "click", ref: find(o, "button", "Botto…
+       |                                                                                              ^
+    192|     expect((await s.observe()).title).toBe("bottom-clicked");
+    193|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/envs/test/envs.test.ts > css selectors break under classRename [chromium] > css steps fail to solve most tasks when classes/ids are renamed
+Error: Test timed out in 300000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  11 failed | 277 passed (288)
+   Start at  15:19:59
+   Duration  569.72s (transform 603ms, setup 0ms, collect 5.94s, tests 615.95s, environment 1ms, prepare 622ms)
+
+!!! step failed with exit code 1: unit tests (npm test)
+scripts/run-on-mac.sh: line 24: syntax error near unexpected token `}'
+scripts/run-on-mac.sh: line 24: `ec -- "$@"; }'

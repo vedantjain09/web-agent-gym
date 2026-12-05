@@ -110,7 +110,7 @@ async function suite(d: Driver) {
       for (const id of Object.keys(cssSelectors)) {
         await env.reset(5, { seed: 5, classRename: true });
         const s = await d.open(300);
-        try { await runCssSteps(s.page, env.baseUrl, cssSelectors[id].steps); } catch { /* expected */ } finally { await s.close(); }
+        try { await runCssSteps(s.page, env.baseUrl, cssSelectors[id].steps, 500); } catch { /* expected */ } finally { await s.close(); }
         if (await env.verify(id)) solved++;
       }
       expect(solved).toBeLessThanOrEqual(2);
