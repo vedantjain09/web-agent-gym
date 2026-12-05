@@ -4,3 +4,4 @@ results/cache/
 .DS_Store
 packages/**/.writer-*.mjs
 .node-local/
+results/run.log
