@@ -1,0 +1,9 @@
+{
+  "name": "@wag/harness",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "bin": { "wag": "bin/wag.mjs" },
+  "dependencies": { "@wag/shared": "*", "@wag/agents": "*", "@wag/driver": "*", "@wag/envs": "*" }
+}
