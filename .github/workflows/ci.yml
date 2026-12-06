@@ -17,15 +17,15 @@ jobs:
       - name: tests (driver, agents, harness)
         run: npx vitest run packages/driver packages/agents packages/harness 2>&1 | tee results-tests.log
         continue-on-error: true
-      - run: npx wag calibrate
+      - run: mkdir -p results/logs && npx wag calibrate 2>&1 | tee results/logs/calibrate.log; exit ${PIPESTATUS[0]}
         continue-on-error: true
-      - run: npx wag validate-verifiers
+      - run: mkdir -p results/logs && npx wag validate-verifiers 2>&1 | tee results/logs/validate.log; exit ${PIPESTATUS[0]}
         continue-on-error: true
-      - run: npx wag run --suite full
+      - run: mkdir -p results/logs && npx wag run --suite full 2>&1 | tee results/logs/run-full.log; exit ${PIPESTATUS[0]}
         continue-on-error: true
-      - run: npx wag meta resume-test
+      - run: mkdir -p results/logs && npx wag meta resume-test 2>&1 | tee results/logs/resume.log; exit ${PIPESTATUS[0]}
         continue-on-error: true
-      - run: npx wag meta throughput
+      - run: mkdir -p results/logs && npx wag meta throughput 2>&1 | tee results/logs/throughput.log; exit ${PIPESTATUS[0]}
         continue-on-error: true
       - name: tests (envs, real chromium)
         run: npx vitest run packages/envs 2>&1 | tee results-envs-tests.log
@@ -38,5 +38,5 @@ jobs:
         run: |
           mkdir -p /tmp/out && cp -r results results-*.log /tmp/out/ 2>/dev/null || true
           git config user.name ci && git config user.email ci@example.com
-          git checkout --orphan ci-results && git rm -rf . >/dev/null 2>&1 || true
-          cp -r /tmp/out/* . && git add -A && git commit -qm "results for ${GITHUB_SHA}" && git push -f origin ci-results
+          git checkout -q --orphan ci-results && git rm -rf --cached . -q && git clean -fdxq
+          cp -r /tmp/out/. . && git add -A && git commit -qm "results for ${GITHUB_SHA}" && git push -f origin ci-results

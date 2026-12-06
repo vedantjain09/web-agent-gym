@@ -1,5 +1,5 @@
 {
-  "fingerprint": "a6379ceaeb2a4fea",
+  "fingerprint": "d269a377f0a9616e",
   "plans": {
     "shop-1": [
       {
@@ -1380,6 +1380,263 @@
           "Reason for access",
           "Reason for access",
           "Quarterly audit"
+        ]
+      }
+    ],
+    "dash-1": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-2": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Overdue"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-3": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-4": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Pending"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Flag INV-1006",
+        "ordinal": 0,
+        "ctx": [
+          "$922",
+          "pending",
+          "2025-02-28"
+        ]
+      }
+    ],
+    "dash-5": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Pending"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Due date",
+        "ordinal": 0,
+        "ctx": [
+          "Amount",
+          "Status",
+          "Status",
+          "Due date"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-6": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Next",
+        "ordinal": 0,
+        "ctx": [
+          "Flag INV-1006",
+          "Pagination",
+          "Page 1 of 4"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Next",
+        "ordinal": 0,
+        "ctx": [
+          "Flag INV-1012",
+          "Pagination",
+          "Previous",
+          "Page 2 of 4"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Flag INV-1014",
+        "ordinal": 0,
+        "ctx": [
+          "$218",
+          "overdue",
+          "2025-02-04"
         ]
       }
     ]

@@ -1,0 +1,55 @@
+{
+  "referenceTrials": 216,
+  "killedAtRecords": 214,
+  "killSignalSent": true,
+  "tornLinesAfterKill": 0,
+  "staleLockLeftByKill": false,
+  "finalTrials": 216,
+  "duplicateKeys": 0,
+  "missingKeys": 0,
+  "extraKeys": 0,
+  "keysWithDifferentOutcome": 0,
+  "differingKeys": [],
+  "aggregateReference": {
+    "ax-oracle": [
+      39,
+      54
+    ],
+    "css-oracle": [
+      18,
+      54
+    ],
+    "random": [
+      0,
+      54
+    ],
+    "heuristic": [
+      0,
+      54
+    ]
+  },
+  "aggregateResumed": {
+    "css-oracle": [
+      18,
+      54
+    ],
+    "ax-oracle": [
+      39,
+      54
+    ],
+    "random": [
+      0,
+      54
+    ],
+    "heuristic": [
+      0,
+      54
+    ]
+  },
+  "identicalAggregate": false,
+  "exitCodes": [
+    0,
+    null,
+    0
+  ]
+}

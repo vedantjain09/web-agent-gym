@@ -427,6 +427,13 @@ export class Session implements BrowserSession {
         try {
           return await this.send("DOM.getNodeForLocation", { x, y, includeUserAgentShadowDOM: false, ignorePointerEvents: false });
         } catch (e) {
+          // Chromium sometimes reports "No node found at given location" for a point that is inside the viewport
+          // (seen after programmatic scrolling). Fall back to a JS hit test from the target's own document.
+          try {
+            const r = await this.callOn(objectId, `function(x,y){const h=this.ownerDocument.elementFromPoint(x,y); if(!h) return 'none'; const t=this.nodeType===1?this:this.parentElement; return (h===t||t.contains(h)||h.contains(t))?'ok':'other'}`, [x, y]);
+            if (r === "ok") return { backendNodeId: backendId };
+            if (r === "other") throw new ActError("occluded", `${ref} is covered by another element`, { role: "generic", name: "" });
+          } catch (e2) { if (e2 instanceof ActError) throw e2; }
           throw new ActError("not_interactable", `hit test failed: ${(e as Error).message}`);
         }
       };

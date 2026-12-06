@@ -1,0 +1,35 @@
+{
+  "cpus": 11,
+  "cpuModel": "Apple M3 Pro",
+  "totalMemGb": 18,
+  "node": "v20.18.1",
+  "rows": [
+    {
+      "concurrency": 1,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 53970,
+      "trialsPerMin": 40.02223457476376,
+      "processWallMs": 83769
+    },
+    {
+      "concurrency": 4,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 13746,
+      "trialsPerMin": 157.1366215626364,
+      "processWallMs": 14123
+    },
+    {
+      "concurrency": 8,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 7383,
+      "trialsPerMin": 292.5639983746444,
+      "processWallMs": 7795
+    }
+  ]
+}
