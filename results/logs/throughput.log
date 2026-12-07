@@ -1,0 +1,53 @@
+throughput: concurrency=1
+suite=throughput tasks=18 agents=ax-oracle,css-oracle severities=0 seeds=1 concurrency=1 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/throughput-c1.jsonl
+  25/36
+  36/36
+done: total=36 skipped(resumed)=0 ran=36 cacheHits=0 wall=53.9s 40.1 trials/min
+wrote /home/runner/work/web-agent-gym/web-agent-gym/results/report-throughput.{md,json} (36 trials)
+throughput: concurrency=4
+suite=throughput tasks=18 agents=ax-oracle,css-oracle severities=0 seeds=1 concurrency=4 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/throughput-c4.jsonl
+  25/36
+  36/36
+done: total=36 skipped(resumed)=0 ran=36 cacheHits=0 wall=16.7s 129.5 trials/min
+wrote /home/runner/work/web-agent-gym/web-agent-gym/results/report-throughput.{md,json} (36 trials)
+throughput: concurrency=8
+suite=throughput tasks=18 agents=ax-oracle,css-oracle severities=0 seeds=1 concurrency=8 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/throughput-c8.jsonl
+  25/36
+  36/36
+done: total=36 skipped(resumed)=0 ran=36 cacheHits=0 wall=12.7s 170.6 trials/min
+wrote /home/runner/work/web-agent-gym/web-agent-gym/results/report-throughput.{md,json} (36 trials)
+{
+  "cpus": 4,
+  "cpuModel": "AMD EPYC 7763 64-Core Processor",
+  "totalMemGb": 16,
+  "node": "v20.20.2",
+  "rows": [
+    {
+      "concurrency": 1,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 53818,
+      "trialsPerMin": 40.13527072726597,
+      "processWallMs": 54606
+    },
+    {
+      "concurrency": 4,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 16547,
+      "trialsPerMin": 130.537257508914,
+      "processWallMs": 17383
+    },
+    {
+      "concurrency": 8,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 12385,
+      "trialsPerMin": 174.40452159870813,
+      "processWallMs": 13338
+    }
+  ]
+}

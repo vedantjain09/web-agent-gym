@@ -1,0 +1,17 @@
+{
+  "tasks": 36,
+  "cheaterTrials": 540,
+  "cheaterFalsePasses": 0,
+  "falsePassKeys": [],
+  "initialStateChecks": 180,
+  "initialStateVerifiedTrue": 0,
+  "runErrors": 0,
+  "wallMs": 44352,
+  "wilson95": {
+    "k": 0,
+    "n": 540,
+    "rate": 0,
+    "lo": 0,
+    "hi": 0.00706356376180703
+  }
+}

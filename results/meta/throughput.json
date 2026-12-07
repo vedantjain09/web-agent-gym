@@ -1,0 +1,35 @@
+{
+  "cpus": 4,
+  "cpuModel": "AMD EPYC 7763 64-Core Processor",
+  "totalMemGb": 16,
+  "node": "v20.20.2",
+  "rows": [
+    {
+      "concurrency": 1,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 53818,
+      "trialsPerMin": 40.13527072726597,
+      "processWallMs": 54606
+    },
+    {
+      "concurrency": 4,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 16547,
+      "trialsPerMin": 130.537257508914,
+      "processWallMs": 17383
+    },
+    {
+      "concurrency": 8,
+      "trials": 36,
+      "exitCode": 0,
+      "errors": 0,
+      "loopWallMs": 12385,
+      "trialsPerMin": 174.40452159870813,
+      "processWallMs": 13338
+    }
+  ]
+}

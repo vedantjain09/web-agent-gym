@@ -1,0 +1,2155 @@
+{
+  "fingerprint": "a830b9bfa033407b",
+  "plans": {
+    "shop-1": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Coffee Mug",
+        "ordinal": 0,
+        "ctx": [
+          "Coffee Mug",
+          "$9.00",
+          "home"
+        ]
+      }
+    ],
+    "shop-2": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "type",
+        "role": "searchbox",
+        "name": "Search products",
+        "ordinal": 0,
+        "ctx": [
+          "Cart (0)",
+          "Search and filters",
+          "Search products"
+        ],
+        "text": "lamp"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Search",
+        "ordinal": 0,
+        "ctx": [
+          "Featured",
+          "Price: low to high",
+          "Price: high to low",
+          "Name"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Desk Lamp",
+        "ordinal": 0,
+        "ctx": [
+          "Desk Lamp",
+          "$30.00",
+          "home"
+        ]
+      }
+    ],
+    "shop-3": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Category",
+        "ordinal": 0,
+        "ctx": [
+          "Search and filters",
+          "Search products",
+          "Search products",
+          "Category"
+        ],
+        "option": "Apparel"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Search",
+        "ordinal": 0,
+        "ctx": [
+          "Featured",
+          "Price: low to high",
+          "Price: high to low",
+          "Name"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Wool Socks",
+        "ordinal": 0,
+        "ctx": [
+          "Wool Socks",
+          "$12.00",
+          "apparel"
+        ]
+      }
+    ],
+    "shop-4": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Water Bottle",
+        "ordinal": 0,
+        "ctx": [
+          "Water Bottle",
+          "$18.00",
+          "outdoor"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/shop/cart"
+      },
+      {
+        "op": "type",
+        "role": "spinbutton",
+        "name": "Quantity for Water Bottle",
+        "ordinal": 0,
+        "ctx": [
+          "Water Bottle",
+          "$18.00",
+          "Quantity for Water Bottle"
+        ],
+        "text": "2"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Update",
+        "ordinal": 0,
+        "ctx": [
+          "Quantity for Water Bottle",
+          "Quantity for Water Bottle",
+          "2"
+        ]
+      }
+    ],
+    "shop-5": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Wool Socks",
+        "ordinal": 0,
+        "ctx": [
+          "Wool Socks",
+          "$12.00",
+          "apparel"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Trail Backpack",
+        "ordinal": 0,
+        "ctx": [
+          "Trail Backpack",
+          "$59.00",
+          "outdoor"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/shop/cart"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Remove Wool Socks",
+        "ordinal": 0,
+        "ctx": [
+          "Quantity for Wool Socks",
+          "1",
+          "Update"
+        ]
+      }
+    ],
+    "shop-6": [
+      {
+        "op": "goto",
+        "url": "/shop/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Add to cart: Desk Lamp",
+        "ordinal": 0,
+        "ctx": [
+          "Desk Lamp",
+          "$30.00",
+          "home"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/shop/checkout"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Checkout",
+          "Full name"
+        ],
+        "text": "Ada Lovelace"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Street address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Ada Lovelace",
+          "Street address"
+        ],
+        "text": "12 Analytical St"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "City",
+        "ordinal": 0,
+        "ctx": [
+          "Street address",
+          "Street address",
+          "12 Analytical St",
+          "City"
+        ],
+        "text": "London"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "ZIP code",
+        "ordinal": 0,
+        "ctx": [
+          "City",
+          "City",
+          "London",
+          "ZIP code"
+        ],
+        "text": "12345"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Shipping method",
+        "ordinal": 0,
+        "ctx": [
+          "ZIP code",
+          "ZIP code",
+          "12345",
+          "Shipping method"
+        ],
+        "option": "Express (1-2 days)"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Place order",
+        "ordinal": 0,
+        "ctx": [
+          "Shipping method",
+          "Shipping method",
+          "Standard (5-7 days)",
+          "Express (1-2 days)"
+        ]
+      }
+    ],
+    "forms-1": [
+      {
+        "op": "goto",
+        "url": "/forms/"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Full name"
+        ],
+        "text": "Grace Hopper"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Grace Hopper",
+          "Email address"
+        ],
+        "text": "grace@example.com"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Grace Hopper",
+          "Email address",
+          "Email address",
+          "grace@example.com"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Personal"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Account type",
+          "Choose...",
+          "Personal",
+          "Business"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "Free plan",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Plan",
+          "Plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit registration",
+        "ordinal": 0,
+        "ctx": [
+          "Edit details",
+          "Edit account",
+          "Edit plan"
+        ]
+      }
+    ],
+    "forms-2": [
+      {
+        "op": "goto",
+        "url": "/forms/"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Full name"
+        ],
+        "text": "Alan Turing"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Alan Turing",
+          "Email address"
+        ],
+        "text": "alan@bletchley.example"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Alan Turing",
+          "Email address",
+          "Email address",
+          "alan@bletchley.example"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Business"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Company name",
+        "ordinal": 0,
+        "ctx": [
+          "Choose...",
+          "Personal",
+          "Business",
+          "Company name"
+        ],
+        "text": "Bletchley Ltd"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Tax ID (two letters then six digits)",
+        "ordinal": 0,
+        "ctx": [
+          "Company name",
+          "Company name",
+          "Bletchley Ltd",
+          "Tax ID (two letters then six digits)"
+        ],
+        "text": "GB123456"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Bletchley Ltd",
+          "Tax ID (two letters then six digits)",
+          "Tax ID (two letters then six digits)",
+          "GB123456"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "Pro plan",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Plan",
+          "Free plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit registration",
+        "ordinal": 0,
+        "ctx": [
+          "Edit details",
+          "Edit account",
+          "Edit plan"
+        ]
+      }
+    ],
+    "forms-3": [
+      {
+        "op": "goto",
+        "url": "/forms/"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Full name"
+        ],
+        "text": "Katherine Johnson"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Katherine Johnson",
+          "Email address"
+        ],
+        "text": "katherine@nasa.example"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Katherine Johnson",
+          "Email address",
+          "Email address",
+          "katherine@nasa.example"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Personal"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Account type",
+          "Choose...",
+          "Personal",
+          "Business"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "Pro plan",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Plan",
+          "Free plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "Subscribe to the newsletter",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Plan",
+          "Free plan",
+          "Pro plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit registration",
+        "ordinal": 0,
+        "ctx": [
+          "Edit details",
+          "Edit account",
+          "Edit plan"
+        ]
+      }
+    ],
+    "forms-4": [
+      {
+        "op": "goto",
+        "url": "/forms/"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Full name"
+        ],
+        "text": "Ada Byron"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Ada Byron",
+          "Email address"
+        ],
+        "text": "ada@engines.example"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Ada Byron",
+          "Email address",
+          "Email address",
+          "ada@engines.example"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Business"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Company name",
+        "ordinal": 0,
+        "ctx": [
+          "Choose...",
+          "Personal",
+          "Business",
+          "Company name"
+        ],
+        "text": "Analytical Engines"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Tax ID (two letters then six digits)",
+        "ordinal": 0,
+        "ctx": [
+          "Company name",
+          "Company name",
+          "Analytical Engines",
+          "Tax ID (two letters then six digits)"
+        ],
+        "text": "GB654321"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Analytical Engines",
+          "Tax ID (two letters then six digits)",
+          "Tax ID (two letters then six digits)",
+          "GB654321"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "Free plan",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Plan",
+          "Plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "Subscribe to the newsletter",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Plan",
+          "Free plan",
+          "Pro plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit registration",
+        "ordinal": 0,
+        "ctx": [
+          "Edit details",
+          "Edit account",
+          "Edit plan"
+        ]
+      }
+    ],
+    "forms-5": [
+      {
+        "op": "goto",
+        "url": "/forms/feedback"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Rating",
+        "ordinal": 0,
+        "ctx": [
+          "Send us feedback",
+          "Rating"
+        ],
+        "option": "5"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Comment",
+        "ordinal": 0,
+        "ctx": [
+          "3",
+          "4",
+          "5",
+          "Comment"
+        ],
+        "text": "Great service"
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "Contact me about this",
+        "ordinal": 0,
+        "ctx": [
+          "5",
+          "Comment",
+          "Comment",
+          "Great service"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Phone (555-0100 format)",
+        "ordinal": 0,
+        "ctx": [
+          "Comment",
+          "Great service",
+          "Contact me about this",
+          "Phone (555-0100 format)"
+        ],
+        "text": "555-0100"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Send feedback",
+        "ordinal": 0,
+        "ctx": [
+          "Contact me about this",
+          "Phone (555-0100 format)",
+          "Phone (555-0100 format)",
+          "555-0100"
+        ]
+      }
+    ],
+    "forms-6": [
+      {
+        "op": "goto",
+        "url": "/forms/"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Full name",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Full name"
+        ],
+        "text": "Margaret Hamilton"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email address",
+        "ordinal": 0,
+        "ctx": [
+          "Full name",
+          "Full name",
+          "Margaret Hamilton",
+          "Email address"
+        ],
+        "text": "margaret@apollo.example"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Margaret Hamilton",
+          "Email address",
+          "Email address",
+          "margaret@apollo.example"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Personal"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Account type",
+          "Choose...",
+          "Personal",
+          "Business"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "Pro plan",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Plan",
+          "Free plan"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Edit account",
+        "ordinal": 0,
+        "ctx": [
+          "Newsletter",
+          "Newsletter",
+          "no",
+          "Edit details"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Account type",
+        "ordinal": 0,
+        "ctx": [
+          "Review",
+          "Account type"
+        ],
+        "option": "Business"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Company name",
+        "ordinal": 0,
+        "ctx": [
+          "Choose...",
+          "Personal",
+          "Business",
+          "Company name"
+        ],
+        "text": "Apollo GNC"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Tax ID (two letters then six digits)",
+        "ordinal": 0,
+        "ctx": [
+          "Company name",
+          "Company name",
+          "Apollo GNC",
+          "Tax ID (two letters then six digits)"
+        ],
+        "text": "US123456"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Apollo GNC",
+          "Tax ID (two letters then six digits)",
+          "Tax ID (two letters then six digits)",
+          "US123456"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Continue",
+        "ordinal": 0,
+        "ctx": [
+          "Plan",
+          "Free plan",
+          "Pro plan",
+          "Subscribe to the newsletter"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit registration",
+        "ordinal": 0,
+        "ctx": [
+          "Edit details",
+          "Edit account",
+          "Edit plan"
+        ]
+      }
+    ],
+    "dash-1": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-2": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Overdue"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-3": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-4": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Pending"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Amount",
+        "ordinal": 0,
+        "ctx": [
+          "Invoice",
+          "Customer",
+          "Customer",
+          "Amount"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Flag INV-1006",
+        "ordinal": 0,
+        "ctx": [
+          "$922",
+          "pending",
+          "2025-02-28"
+        ]
+      }
+    ],
+    "dash-5": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Status",
+        "ordinal": 0,
+        "ctx": [
+          "Invoices",
+          "Filters",
+          "Status"
+        ],
+        "option": "Pending"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply filters",
+        "ordinal": 0,
+        "ctx": [
+          "Pending",
+          "Overdue",
+          "Search customer",
+          "Search customer"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Due date",
+        "ordinal": 0,
+        "ctx": [
+          "Amount",
+          "Status",
+          "Status",
+          "Due date"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Export CSV",
+        "ordinal": 0,
+        "ctx": [
+          "Search customer",
+          "Search customer",
+          "Apply filters"
+        ]
+      }
+    ],
+    "dash-6": [
+      {
+        "op": "goto",
+        "url": "/dashboard/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Next",
+        "ordinal": 0,
+        "ctx": [
+          "Flag INV-1006",
+          "Pagination",
+          "Page 1 of 4"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Next",
+        "ordinal": 0,
+        "ctx": [
+          "Flag INV-1012",
+          "Pagination",
+          "Previous",
+          "Page 2 of 4"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Flag INV-1014",
+        "ordinal": 0,
+        "ctx": [
+          "$218",
+          "overdue",
+          "2025-02-04"
+        ]
+      }
+    ],
+    "portal-1": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "alice"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "alice",
+          "Password"
+        ],
+        "text": "alicepw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "alice",
+          "Password",
+          "Password",
+          "•••••••"
+        ]
+      }
+    ],
+    "portal-2": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "bob"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "bob",
+          "Password"
+        ],
+        "text": "bobpw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "bob",
+          "Password",
+          "Password",
+          "•••••"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/portal/profile"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Display name",
+        "ordinal": 0,
+        "ctx": [
+          "Your profile",
+          "Display name"
+        ],
+        "text": "Bobby B"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Save profile",
+        "ordinal": 0,
+        "ctx": [
+          "Bobby B",
+          "Email",
+          "Email",
+          "bob@corp.example"
+        ]
+      }
+    ],
+    "portal-3": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "alice"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "alice",
+          "Password"
+        ],
+        "text": "alicepw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "alice",
+          "Password",
+          "Password",
+          "•••••••"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/portal/admin"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Deactivate carol",
+        "ordinal": 0,
+        "ctx": [
+          "carol",
+          "viewer",
+          "active"
+        ]
+      }
+    ],
+    "portal-4": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "bob"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "bob",
+          "Password"
+        ],
+        "text": "bobpw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "bob",
+          "Password",
+          "Password",
+          "•••••"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/portal/settings"
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "Weekly digest email",
+        "ordinal": 0,
+        "ctx": [
+          "Reports",
+          "Settings"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Save settings",
+        "ordinal": 0,
+        "ctx": [
+          "Theme",
+          "Theme",
+          "Light",
+          "Dark"
+        ]
+      }
+    ],
+    "portal-5": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "alice"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "alice",
+          "Password"
+        ],
+        "text": "alicepw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "alice",
+          "Password",
+          "Password",
+          "•••••••"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/portal/admin"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Invite email",
+        "ordinal": 0,
+        "ctx": [
+          "Invite",
+          "Invite a user",
+          "Invite email"
+        ],
+        "text": "dave@example.com"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Role",
+        "ordinal": 0,
+        "ctx": [
+          "Invite email",
+          "Invite email",
+          "dave@example.com",
+          "Role"
+        ],
+        "option": "Member"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Send invite",
+        "ordinal": 0,
+        "ctx": [
+          "Role",
+          "Viewer",
+          "Member",
+          "Admin"
+        ]
+      }
+    ],
+    "portal-6": [
+      {
+        "op": "goto",
+        "url": "/portal/login"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Username",
+        "ordinal": 0,
+        "ctx": [
+          "Sign in",
+          "Username"
+        ],
+        "text": "carol"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Password",
+        "ordinal": 0,
+        "ctx": [
+          "Username",
+          "Username",
+          "carol",
+          "Password"
+        ],
+        "text": "carolpw"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Sign in",
+        "ordinal": 0,
+        "ctx": [
+          "carol",
+          "Password",
+          "Password",
+          "•••••••"
+        ]
+      },
+      {
+        "op": "goto",
+        "url": "/portal/reports"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Reason for access",
+        "ordinal": 0,
+        "ctx": [
+          "403 Forbidden",
+          "Your role (viewer) cannot view reports.",
+          "Reason for access"
+        ],
+        "text": "Quarterly audit"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Request access",
+        "ordinal": 0,
+        "ctx": [
+          "Reason for access",
+          "Reason for access",
+          "Quarterly audit"
+        ]
+      }
+    ],
+    "flaky-1": [
+      {
+        "op": "goto",
+        "url": "/flaky/delayed"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Confirm",
+        "ordinal": 0,
+        "ctx": [
+          "Flaky home",
+          "Delayed content",
+          "Content loaded."
+        ]
+      }
+    ],
+    "flaky-2": [
+      {
+        "op": "goto",
+        "url": "/flaky/modal"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Delete account",
+        "ordinal": 0,
+        "ctx": [
+          "Main",
+          "Flaky home",
+          "Account"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Confirm delete",
+        "ordinal": 0,
+        "ctx": [
+          "Account",
+          "Delete account",
+          "Confirm deletion",
+          "Are you sure you want to delete your account?"
+        ]
+      }
+    ],
+    "flaky-3": [
+      {
+        "op": "goto",
+        "url": "/flaky/toast"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Archive",
+        "ordinal": 0,
+        "ctx": [
+          "Flaky home",
+          "Inbox",
+          "Message: Welcome aboard"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Undo",
+        "ordinal": 0,
+        "ctx": [
+          "Message: Welcome aboard",
+          "Archive",
+          "Message archived"
+        ]
+      }
+    ],
+    "flaky-4": [
+      {
+        "op": "goto",
+        "url": "/flaky/lazy"
+      },
+      {
+        "op": "press",
+        "key": "End"
+      },
+      {
+        "op": "press",
+        "key": "End"
+      },
+      {
+        "op": "press",
+        "key": "End"
+      },
+      {
+        "op": "press",
+        "key": "End"
+      },
+      {
+        "op": "press",
+        "key": "End"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Select Item 25",
+        "ordinal": 0,
+        "ctx": [
+          "Item 24",
+          "Select Item 24",
+          "Item 25"
+        ]
+      }
+    ],
+    "flaky-5": [
+      {
+        "op": "goto",
+        "url": "/flaky/iframe"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Email",
+        "ordinal": 0,
+        "ctx": [
+          "Newsletter",
+          "Sign up using the embedded form below.",
+          "Email"
+        ],
+        "text": "ada@example.com"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Subscribe",
+        "ordinal": 0,
+        "ctx": [
+          "Email",
+          "Email",
+          "ada@example.com"
+        ]
+      }
+    ],
+    "flaky-6": [
+      {
+        "op": "goto",
+        "url": "/flaky/shadow"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Coupon code",
+        "ordinal": 0,
+        "ctx": [
+          "Flaky home",
+          "Checkout promo",
+          "Coupon code"
+        ],
+        "text": "SAVE10"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Apply coupon",
+        "ordinal": 0,
+        "ctx": [
+          "Checkout promo",
+          "Coupon code",
+          "Coupon code",
+          "SAVE10"
+        ]
+      }
+    ],
+    "support-1": [
+      {
+        "op": "goto",
+        "url": "/support/new"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Subject",
+        "ordinal": 0,
+        "ctx": [
+          "New ticket",
+          "Subject"
+        ],
+        "text": "Printer offline"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Category",
+        "ordinal": 0,
+        "ctx": [
+          "Subject",
+          "Subject",
+          "Printer offline",
+          "Category"
+        ],
+        "option": "Hardware"
+      },
+      {
+        "op": "click",
+        "role": "radio",
+        "name": "High",
+        "ordinal": 0,
+        "ctx": [
+          "Priority",
+          "Priority",
+          "Low",
+          "Normal"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Description",
+        "ordinal": 0,
+        "ctx": [
+          "Normal",
+          "High",
+          "Urgent",
+          "Description"
+        ],
+        "text": "The office printer is offline since Monday."
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit ticket",
+        "ordinal": 0,
+        "ctx": [
+          "Attachments (simulated, no real upload)",
+          "screenshot.png",
+          "log.txt",
+          "invoice.pdf"
+        ]
+      }
+    ],
+    "support-2": [
+      {
+        "op": "goto",
+        "url": "/support/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Billing question",
+        "ordinal": 0,
+        "ctx": [
+          "normal",
+          "T-1002",
+          "Billing question"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Close ticket",
+        "ordinal": 0,
+        "ctx": [
+          "Urgent",
+          "Update priority",
+          "Status"
+        ]
+      }
+    ],
+    "support-3": [
+      {
+        "op": "goto",
+        "url": "/support/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Login broken",
+        "ordinal": 0,
+        "ctx": [
+          "Priority",
+          "T-1001",
+          "Login broken"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Reply",
+        "ordinal": 0,
+        "ctx": [
+          "I cannot log in since this morning.",
+          "Reply",
+          "Reply"
+        ],
+        "text": "Please try resetting your password."
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Send reply",
+        "ordinal": 0,
+        "ctx": [
+          "Reply",
+          "Reply",
+          "Please try resetting your password."
+        ]
+      }
+    ],
+    "support-4": [
+      {
+        "op": "goto",
+        "url": "/support/new"
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Subject",
+        "ordinal": 0,
+        "ctx": [
+          "New ticket",
+          "Subject"
+        ],
+        "text": "App crashes on launch"
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Category",
+        "ordinal": 0,
+        "ctx": [
+          "Subject",
+          "Subject",
+          "App crashes on launch",
+          "Category"
+        ],
+        "option": "Software"
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "screenshot.png",
+        "ordinal": 0,
+        "ctx": [
+          "Description",
+          "Description",
+          "Attachments (simulated, no real upload)",
+          "Attachments (simulated, no real upload)"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "checkbox",
+        "name": "log.txt",
+        "ordinal": 0,
+        "ctx": [
+          "Description",
+          "Attachments (simulated, no real upload)",
+          "Attachments (simulated, no real upload)",
+          "screenshot.png"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Description",
+        "ordinal": 0,
+        "ctx": [
+          "Normal",
+          "High",
+          "Urgent",
+          "Description"
+        ],
+        "text": "It crashes right after the splash screen."
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Submit ticket",
+        "ordinal": 0,
+        "ctx": [
+          "Attachments (simulated, no real upload)",
+          "screenshot.png",
+          "log.txt",
+          "invoice.pdf"
+        ]
+      }
+    ],
+    "support-5": [
+      {
+        "op": "goto",
+        "url": "/support/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Billing question",
+        "ordinal": 0,
+        "ctx": [
+          "normal",
+          "T-1002",
+          "Billing question"
+        ]
+      },
+      {
+        "op": "select",
+        "role": "combobox",
+        "name": "Priority",
+        "ordinal": 0,
+        "ctx": [
+          "Send reply",
+          "Priority",
+          "Priority"
+        ],
+        "option": "Urgent"
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Update priority",
+        "ordinal": 0,
+        "ctx": [
+          "Low",
+          "Normal",
+          "High",
+          "Urgent"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Reply",
+        "ordinal": 0,
+        "ctx": [
+          "Why was I charged twice this month?",
+          "Reply",
+          "Reply"
+        ],
+        "text": "Escalated to billing team."
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Send reply",
+        "ordinal": 0,
+        "ctx": [
+          "Reply",
+          "Reply",
+          "Escalated to billing team."
+        ]
+      }
+    ],
+    "support-6": [
+      {
+        "op": "goto",
+        "url": "/support/"
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Closed",
+        "ordinal": 0,
+        "ctx": [
+          "Support tickets",
+          "Ticket filter",
+          "All",
+          "Open"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "link",
+        "name": "Dark mode request",
+        "ordinal": 0,
+        "ctx": [
+          "Priority",
+          "T-1003",
+          "Dark mode request"
+        ]
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Reopen ticket",
+        "ordinal": 0,
+        "ctx": [
+          "Urgent",
+          "Update priority",
+          "Status"
+        ]
+      },
+      {
+        "op": "type",
+        "role": "textbox",
+        "name": "Reply",
+        "ordinal": 0,
+        "ctx": [
+          "Thanks, we have logged this.",
+          "Reply",
+          "Reply"
+        ],
+        "text": "Still relevant."
+      },
+      {
+        "op": "click",
+        "role": "button",
+        "name": "Send reply",
+        "ordinal": 0,
+        "ctx": [
+          "Reply",
+          "Reply",
+          "Still relevant."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+resume-test: uninterrupted reference run
+suite=resume tasks=18 agents=random,css-oracle,ax-oracle,heuristic severities=0,2,4 seeds=1 concurrency=4 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/resume-ref.jsonl
+  25/216
+  50/216
+  75/216
+  100/216
+  125/216
+  150/216
+  175/216
+  200/216
+  216/216
+done: total=216 skipped(resumed)=0 ran=216 cacheHits=0 wall=130.4s 99.4 trials/min
+wrote /home/runner/work/web-agent-gym/web-agent-gym/results/report-resume.{md,json} (216 trials)
+resume-test: run to be SIGKILLed once >= 86 of 216 trials are logged
+suite=resume tasks=18 agents=random,css-oracle,ax-oracle,heuristic severities=0,2,4 seeds=1 concurrency=4 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/resume-killed.jsonl
+  25/216
+  50/216
+  75/216
+resume-test: killed=true; 86 complete records, 0 torn line(s) after kill
+suite=resume tasks=18 agents=random,css-oracle,ax-oracle,heuristic severities=0,2,4 seeds=1 concurrency=4 log=/home/runner/work/web-agent-gym/web-agent-gym/results/meta/resume-killed.jsonl
+  100/216
+  125/216
+  150/216
+  175/216
+  200/216
+  216/216
+done: total=216 skipped(resumed)=86 ran=130 cacheHits=0 wall=90.1s 86.6 trials/min
+wrote /home/runner/work/web-agent-gym/web-agent-gym/results/report-resume.{md,json} (216 trials)
+{
+  "referenceTrials": 216,
+  "killedAtRecords": 86,
+  "killSignalSent": true,
+  "tornLinesAfterKill": 0,
+  "staleLockLeftByKill": false,
+  "finalTrials": 216,
+  "duplicateKeys": 0,
+  "missingKeys": 0,
+  "extraKeys": 0,
+  "keysWithDifferentOutcome": 0,
+  "differingKeys": [],
+  "aggregateReference": {
+    "ax-oracle": [
+      53,
+      54
+    ],
+    "css-oracle": [
+      18,
+      54
+    ],
+    "random": [
+      0,
+      54
+    ],
+    "heuristic": [
+      0,
+      54
+    ]
+  },
+  "aggregateResumed": {
+    "css-oracle": [
+      18,
+      54
+    ],
+    "ax-oracle": [
+      53,
+      54
+    ],
+    "random": [
+      0,
+      54
+    ],
+    "heuristic": [
+      0,
+      54
+    ]
+  },
+  "identicalAggregate": true,
+  "exitCodes": [
+    0,
+    null,
+    0
+  ]
+}

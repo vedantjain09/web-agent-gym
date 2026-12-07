@@ -1,0 +1,32 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/work/web-agent-gym/web-agent-gym[39m
+
+ [32m✓[39m packages/agents/test/agents.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 411[2mms[22m[39m
+ [32m✓[39m packages/harness/test/log-runner.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 865[2mms[22m[39m
+   [33m[2m✓[22m[39m TrialLog[2m > [22mis safe under concurrent writers in separate processes [33m656[2mms[22m[39m
+ [32m✓[39m packages/agents/test/seam.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 138[2mms[22m[39m
+ [32m✓[39m packages/driver/test/unit.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m packages/harness/test/runner-seam.test.ts [2m([22m[2m2 tests[22m[2m)[22m[90m 288[2mms[22m[39m
+ [32m✓[39m packages/driver/test/hit.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 254[2mms[22m[39m
+ [32m✓[39m packages/harness/test/stats.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m packages/driver/test/driver.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 21282[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mobserve returns url/title/hash and nodes with roles, names, boxes [33m1910[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mrefs are stable across re-observe while the node lives [33m2103[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mclick uses real input, reports pageChanged; type/select/press work [33m2829[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mtype with submit presses Enter and submits the form [33m1901[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mdisabled elements are not_interactable [33m1731[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mdetects occlusion and reports the occluder instead of clicking blindly [33m729[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mobserves and clicks inside same-origin iframes (root-viewport coordinates) [33m493[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mpierces open shadow DOM [33m596[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mreturns stale_ref for replaced nodes and after navigation [33m716[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mscrolls and clicks off-screen elements after scrolling into view [33m582[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mgoto failure maps to navigation_failed; wait and done are ok [33m1875[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mextract: by role/name, by ref, typed, list mode [33m1730[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mtrace records navigation, requests/responses, console errors, actions, observations; JSONL on disk [33m1896[2mms[22m[39m
+   [33m[2m✓[22m[39m driver (real chromium over CDP)[2m > [22mcdp() is a raw escape hatch [33m1695[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m63 passed[39m[22m[90m (63)[39m
+[2m   Start at [22m 08:20:28
+[2m   Duration [22m 22.87s[2m (transform 643ms, setup 0ms, collect 3.61s, tests 23.26s, environment 2ms, prepare 605ms)[22m
+

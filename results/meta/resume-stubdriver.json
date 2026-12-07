@@ -1,0 +1,48 @@
+{
+  "note": "Run with WAG_DRIVER=stub (HTTP-only, no browser; chromium unavailable in the build sandbox). Validates log/resume plumbing only; agent outcomes are all failures so the aggregate equality is trivial.",
+  "referenceTrials": 216,
+  "killedAtRecords": 86,
+  "killSignalSent": true,
+  "tornLinesAfterKill": 0,
+  "staleLockLeftByKill": false,
+  "finalTrials": 216,
+  "duplicateKeys": 0,
+  "missingKeys": 0,
+  "extraKeys": 0,
+  "keysWithDifferentOutcome": 0,
+  "differingKeys": [],
+  "aggregateReference": {
+    "heuristic": [
+      0,
+      72
+    ],
+    "cheater": [
+      0,
+      72
+    ],
+    "random": [
+      0,
+      72
+    ]
+  },
+  "aggregateResumed": {
+    "heuristic": [
+      0,
+      72
+    ],
+    "cheater": [
+      0,
+      72
+    ],
+    "random": [
+      0,
+      72
+    ]
+  },
+  "identicalAggregate": true,
+  "exitCodes": [
+    0,
+    null,
+    0
+  ]
+}
