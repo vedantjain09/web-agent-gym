@@ -71,3 +71,31 @@ Other commands: `wag run --suite smoke`, `wag report [--log file]`, `--agents`, 
 - `settle()` waits for network/frame load to go quiet (max 4 s), not for timers: late renders (modal after 300 ms, delayed content after 1.2 s) rely on the oracles' own polling.
 - Long-lived requests (SSE, long-poll) would keep `settle` waiting up to its cap; the bundled sites do not use them.
 - Cached trials are keyed on a hash of source files; errored trials are never cached.
+
+
+## Measured on real Chromium (GitHub Actions, run 2, commit 54530fb, results on the `ci-results` branch)
+
+Hardware: 4 vCPU / 16 GB GitHub runner, Node 20, headless Chromium. All agents are scripted or rule-based; **no real LLM was run**.
+
+- Tests: 60/60 driver, agents and harness tests and 228/228 envs tests pass against real Chromium.
+- Verifier validity: the cheater agent (claims success, does nothing) passed **0 of 540** trials (Wilson 95% upper bound 0.7%); 0 of 180 untouched initial states verified true.
+- Full suite: 36 tasks x 6 agents x 5 perturbation severities x 3 seeds = 3,240 trials, 0 duplicates, 0 timeouts, 0 errors, 101 trials/min at concurrency 4.
+
+| agent | sev 0 | sev 1 (classRename) | sev 2 (+layoutShuffle) | sev 3 (+labelParaphrase) | sev 4 (+overlay) |
+|---|---|---|---|---|---|
+| css-oracle | 100% | 0% | 0% | 0% | 0% |
+| ax-oracle | 100% | 100% | 100% | 22% | 22% |
+| ax-oracle (no overlay dismissal) | 100% | 100% | 100% | 22% | 6% |
+| heuristic (task-agnostic) | 6% | 6% | 6% | 1% | 1% |
+| random / cheater | 0% | 0% | 0% | 0% | 0% |
+
+Exact McNemar, ax-oracle vs css-oracle: p<0.001 at every severity from 1 to 4 (108 paired trials each). Dismissing overlays matters at severity 4 (22% vs 6%, p<0.001).
+
+- Kill-and-resume: SIGKILL after 86 of 216 trials, 0 torn lines, no stale lock; resumed to 216 trials with 0 duplicate, 0 missing and 0 differing outcomes. (The report's `identicalAggregate` flag was false only because of a key-order bug in the comparison, now fixed; the per-agent counts match.)
+- Throughput: 40 / 131 / 179 trials per minute at concurrency 1 / 4 / 8.
+
+### Honest limitations of these numbers
+- The oracles know the tasks. This measures robustness of the locator strategy (CSS vs accessibility refs), not model capability.
+- The ax-oracle collapses at severity 3 because its role+name matching uses a small generic synonym table that does not cover the label paraphrases. Structural perturbations (class renames, layout shuffle) do not hurt it; text paraphrase does. That is a real weakness, not a fixed result.
+- The ax-oracle's plans were calibrated by replaying the CSS plan on the unperturbed site, so it shares the CSS plan's task knowledge.
+- LlmAgent is tested only against a mock server.

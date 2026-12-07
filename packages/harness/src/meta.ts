@@ -51,7 +51,7 @@ export async function metaCommand(sub: string, f: Record<string, unknown>, resul
       referenceTrials: a.records.length, killedAtRecords: afterKill.records.length, killSignalSent: r1.killed, tornLinesAfterKill: afterKill.torn,
       staleLockLeftByKill: lockLeft, finalTrials: b.records.length, duplicateKeys: b.duplicates, missingKeys: missing.length, extraKeys: extra.length,
       keysWithDifferentOutcome: diff.length, differingKeys: diff, aggregateReference: agg(ma), aggregateResumed: agg(mb),
-      identicalAggregate: JSON.stringify(agg(ma)) === JSON.stringify(agg(mb)), exitCodes: [r0.code, r1.code, r2.code],
+      identicalAggregate: JSON.stringify(Object.entries(agg(ma)).sort()) === JSON.stringify(Object.entries(agg(mb)).sort()), exitCodes: [r0.code, r1.code, r2.code],
     };
     fs.writeFileSync(path.join(dir, "resume.json"), JSON.stringify(out, null, 2));
     log(JSON.stringify(out, null, 2));
