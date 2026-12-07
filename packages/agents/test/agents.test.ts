@@ -148,3 +148,21 @@ describe("llm (mock server only)", () => {
     m.close();
   });
 });
+
+describe("ax matcher: reworded labels", () => {
+  const n = (ref: string, role: string, name: string) => ({ ref, role, name, state: {} }) as any;
+  it("phrase thesaurus maps common UI rewordings", () => {
+    expect(nameScore("Sign in", "Log in")).toBeGreaterThanOrEqual(0.9);
+    expect(nameScore("Sign out", "Leave")).toBeGreaterThanOrEqual(0.9);
+    expect(nameScore("Place order", "Complete purchase")).toBeGreaterThanOrEqual(0.9);
+    expect(nameScore("Sign in", "Sign out")).toBeLessThan(0.45);
+  });
+  it("falls back to recorded context when the label is unrecognisable", () => {
+    const nodes = [n("a", "textbox", "Username"), n("b", "textbox", "Password"), n("c", "button", "Zork"), n("d", "button", "Cancel Plan")];
+    const step = { op: "click", role: "button", name: "Sign in", ctx: ["Username", "Password"], ordinal: 0 } as any;
+    expect(matchNode(nodes, step)?.ref).toBe("c");
+  });
+  it("does not guess without context", () => {
+    expect(matchNode([n("c", "button", "Zork")], { op: "click", role: "button", name: "Sign in" } as any)).toBeNull();
+  });
+});

@@ -35,6 +35,37 @@ const SYNONYM_GROUPS: string[][] = [
   ["close", "dismiss", "cancel"],
   ["order", "purchase"],
 ];
+/** Multi-word UI phrases that mean the same thing. Generic web vocabulary, not derived from any one site. */
+const PHRASE_GROUPS: string[][] = [
+  ["sign in", "log in", "login", "log on", "sign on", "enter", "authenticate"],
+  ["sign out", "log out", "logout", "log off", "sign off", "leave", "exit"],
+  ["add to cart", "add to bag", "add to basket", "put in basket", "put in cart", "buy"],
+  ["proceed to payment", "pay now", "proceed to checkout", "checkout", "go to checkout"],
+  ["place order", "complete purchase", "confirm order", "buy now", "submit order"],
+  ["look up", "find", "search", "go"],
+  ["delete item", "take out", "remove item", "remove"],
+  ["next", "continue", "proceed", "forward", "later page", "next page"],
+  ["previous", "back", "earlier page", "previous page", "prev"],
+  ["download csv", "export csv", "export spreadsheet", "export data"],
+  ["apply filters", "filter results", "refine", "update results"],
+  ["update", "change", "apply", "save", "store"],
+  ["disable", "suspend", "deactivate", "turn off"],
+  ["flag", "mark", "highlight", "report"],
+  ["send invite", "invite user", "dispatch invitation", "invite"],
+  ["request access", "ask for access", "apply for access"],
+  ["submit ticket", "create ticket", "open request", "new ticket", "open ticket"],
+  ["send reply", "post reply", "respond", "reply"],
+  ["close ticket", "resolve ticket", "mark closed", "mark resolved"],
+  ["reopen ticket", "reactivate ticket", "open again", "reopen"],
+];
+const PHRASE_CANON: [RegExp, string][] = PHRASE_GROUPS.flatMap((g, i) =>
+  g.map((p): [RegExp, string] => [new RegExp(`^${p.replace(/ /g, " ")}$`), `@p${i}`]));
+const phraseCanon = (s: string): string | undefined => {
+  const n = norm(s);
+  for (const [re, c] of PHRASE_CANON) if (re.test(n)) return c;
+  return undefined;
+};
+
 const CANON = new Map<string, string>();
 SYNONYM_GROUPS.forEach((g, i) => g.forEach((w) => { if (!CANON.has(w)) CANON.set(w, `#${i}`); }));
 const canonTokens = (s: string) => tokens(s).map((t) => CANON.get(t) ?? t);
@@ -43,6 +74,8 @@ const canonTokens = (s: string) => tokens(s).map((t) => CANON.get(t) ?? t);
 export function nameScore(want: string, got: string): number {
   const a = norm(want), b = norm(got);
   if (a === b) return 1;
+  const pa = phraseCanon(want), pb = phraseCanon(got);
+  if (pa && pa === pb) return 0.9;
   const ca = canonTokens(want), cb = canonTokens(got);
   if (ca.length && ca.join(" ") === cb.join(" ")) return 0.9;
   if (!ca.length || !cb.length) return 0;
@@ -77,12 +110,49 @@ export function matchNode(nodes: AxNode[], step: AxStep, minScore = 0.45): AxNod
     }
     scored.push({ n, s, i });
   });
-  if (!scored.length) return null;
+  if (!scored.length) return structuralFallback(nodes, step, roles);
   const best = Math.max(...scored.map((x) => x.s));
   const top = scored.filter((x) => x.s >= best - 1e-9);
   if (top.length === 1) return top[0].n;
   const k = Math.min(step.ordinal ?? 0, top.length - 1);
   return top[k].n;
+}
+
+function bigrams(s: string): Set<string> {
+  const t = norm(s).replace(/ /g, "");
+  const out = new Set<string>();
+  for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2));
+  return out;
+}
+function dice(a: string, b: string): number {
+  const x = bigrams(a), y = bigrams(b);
+  if (!x.size || !y.size) return 0;
+  let inter = 0;
+  for (const g of x) if (y.has(g)) inter++;
+  return (2 * inter) / (x.size + y.size);
+}
+
+/**
+ * Used only when no node's NAME is similar enough (the label was reworded beyond the thesaurus).
+ * Falls back to structure: among role-compatible, enabled nodes, prefer the ones whose preceding
+ * context (field labels, headings recorded at calibration) matches, with character-bigram name
+ * similarity as a weak tie-break. Requires recorded context, so it never guesses blindly.
+ */
+function structuralFallback(nodes: AxNode[], step: AxStep, roles: string[]): AxNode | null {
+  if (!step.ctx || !step.ctx.length) return null;
+  const cands: { n: AxNode; s: number }[] = [];
+  nodes.forEach((n, i) => {
+    if (!roles.includes(n.role) || n.state.disabled) return;
+    const prev = nodes.slice(Math.max(0, i - 4), i).map((x) => x.name).filter(Boolean);
+    const hit = step.ctx!.filter((c) => prev.some((p) => nameScore(c, p) >= 0.9)).length / step.ctx!.length;
+    const s = 0.7 * hit + 0.3 * dice(step.name ?? "", n.name);
+    if (hit > 0) cands.push({ n, s });
+  });
+  if (!cands.length) return null;
+  const best = Math.max(...cands.map((c) => c.s));
+  if (best < 0.35) return null;
+  const top = cands.filter((c) => c.s >= best - 1e-9);
+  return top[Math.min(step.ordinal ?? 0, top.length - 1)].n;
 }
 
 const DISMISS = /^(close|dismiss|accept|accept all|accept cookies|agree|got it|no thanks|maybe later|not now|ok|okay|x|×|continue shopping|reject all|decline)$/i;
